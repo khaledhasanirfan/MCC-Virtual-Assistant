@@ -35,7 +35,7 @@
     <title>MCC Virtual Assistant</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="MCC Virtual Assistant" name="description">
-    <meta content="MIST Computer Club" name="Infinite Infix">
+    <meta content="MIST Computer Club" name="TEAM NEXT PERMUTATION">
 
     <!-- App favicon -->
     <link rel="shortcut icon" href="assets/images/favicon.ico">
@@ -218,7 +218,7 @@
                             <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown"
                                 aria-haspopup="true" aria-expanded="false">
                                 <span class="d-flex align-items-center">
-                                    <img class="rounded-circle header-profile-user" src="assets/images/users/avatar-0.jpg" alt="Header Avatar">
+                                    <img class="rounded-circle header-profile-user" src="assets/images/users/<?php echo $_SESSION['username'];?>.jpg" alt="Header Avatar">
                                     <span class="text-start ms-xl-2">
                                         <span class="d-none d-xl-inline-block ms-1 fw-semibold user-name-text"><?php echo $_SESSION['name'];?>
                                         </span>
@@ -227,7 +227,7 @@
                             </button>
                             <div class="dropdown-menu dropdown-menu-end">
                                 <!-- item-->
-                                <a class="dropdown-item" href="my-profile-member.php"><i
+                                <a class="dropdown-item" href="user-profile.php?un=<?php echo $_SESSION['username'];?>"><i
                                         class="mdi mdi-account-circle-outline text-muted fs-16 align-middle me-1"></i> <span
                                         class="align-middle">My Profile</span></a>
                                 <a class="dropdown-item" href="apps-tasks-kanban.html"><i
@@ -259,7 +259,7 @@
                     </div>
                     <ul class="navbar-nav" id="navbar-nav">
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="my-profile-member.php" role="button" aria-expanded="false" aria-controls="sidebarDashboards">
+                            <a class="nav-link menu-link" href="user-profile.php?un=<?php echo $_SESSION['username'];?>" role="button" aria-expanded="false" aria-controls="sidebarDashboards">
                                 <i class="ri-account-circle-line"></i> <span data-key="t-dashboards">My Profile</span>
                             </a>
                         </li>
@@ -1324,7 +1324,7 @@
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="text-center">
-                                <p class="mb-0 text-muted">MIST Computer Club &copy; Crafted with great care by INFINITE INFIX
+                                <p class="mb-0 text-muted">MIST Computer Club &copy; Crafted with great care by TEAM NEXT PERMUTATION
                                 </p>
                             </div>
                         </div>
