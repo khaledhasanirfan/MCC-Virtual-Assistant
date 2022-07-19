@@ -1366,7 +1366,7 @@
                                                     <div class="col-lg-6">
                                                         <div class="mb-3">
                                                             <label for="phonenumberInput" class="form-label">Contact No.</label>
-                                                            <input type="text" class="form-control" name="contact_no" id="phonenumberInput" placeholder="Enter your contact no."  value="<?php echo $_SESSION['contact_no'];?>">
+                                                            <input type="text" class="form-control" name="contact_no" minlength="11" maxlength="11" id="phonenumberInput" placeholder="Enter your contact no."  value="<?php echo $_SESSION['contact_no'];?>">
                                                         </div>
                                                     </div>
                                                     <!--end col-->
@@ -1386,7 +1386,7 @@
                                                     <div class="col-lg-6">
                                                         <div class="mb-3">
                                                             <label for="houseInput" class="form-label">House</label>
-                                                            <input type="text" class="form-control" name="house" minlength="1" maxlength="6" id="houseInput" placeholder="Enter house no." value=<?php echo $_SESSION['house'];?>>
+                                                            <input type="text" class="form-control" name="house" id="houseInput" placeholder="Enter house no." value=<?php echo $_SESSION['house'];?>>
                                                         </div>
                                                     </div>
                                                     <!--end col-->
