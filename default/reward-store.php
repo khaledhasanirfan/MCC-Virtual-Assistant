@@ -13,11 +13,11 @@
     oci_execute($stid);
     $no_of_category=oci_fetch_all($stid, $categories, null, null, OCI_FETCHSTATEMENT_BY_ROW);
 
-    $columns = array('REWARD_NAME','CATEGORY','PRICE','STOCK');
+    $columns = array('reward_id','reward_name','category','price','stock');
     $column = isset($_GET['column']) && in_array($_GET['column'], $columns) ? $_GET['column'] : $columns[0];
 
     $sort_order = isset($_GET['order']) && strtolower($_GET['order']) == 'desc' ? 'DESC' : 'ASC';
-    $sql = "select * from REWARD_STOCK ORDER BY $column $sort_order";
+    $sql = "select * from REWARD_STOCK WHERE PRODUCT=1 ORDER BY $column $sort_order";
     $stid = oci_parse($conn, $sql);
     $exc = oci_execute($stid);
     $no_of_reward = oci_fetch_all($stid, $rewards, null, null, OCI_FETCHSTATEMENT_BY_ROW);
@@ -428,6 +428,10 @@
     <!-- gridjs js -->
     <script src="assets/libs/gridjs/gridjs.umd.js"></script>
     <script src="https://unpkg.com/gridjs/plugins/selection/dist/selection.umd.js"></script>
+    <!--Swiper slider js-->
+    <script src="assets/libs/swiper/swiper-bundle.min.js"></script>
+    <!-- ecommerce product details init -->
+    <script src="assets/js/pages/ecommerce-product-details.init.js"></script>
 
     <!-- App js -->
     <script src="assets/js/app.js"></script>
@@ -439,8 +443,8 @@
             {
             ?>
                 {
-                    id: "<?php echo $id;?>",
-                    img: "assets/images/rewards/rew (<?php echo $id+1;?>).png",
+                    id: "<?php echo $rewards[$id]['REWARD_ID'];?>",
+                    img: "assets/images/rewards/reward (<?php echo $id+1;?>).png",
                     title: "<?php echo $rewards[$id]['REWARD_NAME'];?>",
                     category: "<?php echo $rewards[$id]['CATEGORY'];?>",
                     price: "<?php echo $rewards[$id]['PRICE'];?>",
@@ -465,21 +469,28 @@
                 name: gridjs.html('<a href="?column=reward_name&order=<?php echo $asc_or_desc; ?>">Reward Name</a>'),
                 width: "360px",
                 data: function(e) {
-                    return gridjs.html('<div class="d-flex align-items-center"><div class="flex-shrink-0 me-3"><div class="avatar-md bg-light rounded p-1"><img src="' + e.img + '" alt="" class="img-fluid d-block"></div></div><div class="flex-grow-1"><a href="apps-ecommerce-product-details.html" class="text-dark">' + e.title + '</a></div></div>')
+                    return gridjs.html('<div class="d-flex align-items-center"><div class="flex-shrink-0 me-3"><div class="avatar-md bg-light rounded p-1"><img src="' + e.img + '" alt="" class="img-fluid d-block"></div></div><div class="flex-grow-1"><a href="reward-details.php?id=' + e.id + '" class="text-dark">' + e.title + '</a></div></div>')
                 }
             }, {
                 name: gridjs.html('<a href="?column=price&order=<?php echo $asc_or_desc; ?>">Required Points</a>'),
-                width: "150px",
+                width: "120px",
                 data: function(e) {
                     return e.price 
                 }              
             }, {
                 name: gridjs.html('<a href="?column=stock&order=<?php echo $asc_or_desc; ?>">Stock</a>'),
-                width: "150px",
+                width: "75px",
                 data: function(e) {
                     return e.stock
                 }              
-            }],
+            }
+            // , {
+            //      name: gridjs.html('<a href="">Order</a>'),
+            //      width: "120px",
+            //      data: function(e) {
+            //         return gridjs.html('<button class="btn btn-success w-45" id="sa-purchase">Purchase Now!</button>')}       
+            // }
+        ],
             pagination: {
                 limit: 7
             },
